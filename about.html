@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Pía Canales - Diseño</title>
+        <link href="style.css" rel="stylesheet" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&display=swap" rel="stylesheet" />
+    </head>
+    <body>
+        <div class="container">
+            <!-- Header -->
+            <header class="header">
+                <h1>PÍA CANALES RIQUELME</h1>
+                <p>Estudiante de Diseño Integral UC</p>
+            </header>
+
+            <!-- Navigation -->
+            <nav class="nav">
+                <a href="index.html">Portafolio</a>
+                <a href="about.html" class="active">Sobre mí</a>
+            </nav>
+
+            <!-- Sobre mí -->
+            <div class="yo">
+                <img class="fotoyo" src="img/fotoyo.png" alt="Foto de Pía" />
+                <p>
+                    <b> SOBRE MÍ </b> <br />
+                    Soy Pía Canales, tengo 21 años y soy estudiante de cuarto año de Diseño Integral en la Pontificia Universidad Católica de Chile. <br />
+                    Mis proyectos rondan en base a la visualización de información, comunicación visual y cómo volverlos tangibles. <br />
+                    Veo el diseño como una manera de crear un mundo más amigable, empático y entendible para todos los seres, a través de lo visual y físico.
+                </p>
+            </div>
+
+            <div class="grafico">
+                <canvas id="myRadar"></canvas>
+            </div>
+
+            <!-- Footer -->
+            <footer class="footer">
+                <p>© 2025 Pía Canales. Todos los derechos reservados.</p>
+                <div class="social-links">
+                    <a href="mailto:piacanalesr@uc.cl">Correo</a>
+                    <a href="https://www.linkedin.com/in/pía-canales-riquelme-1a74032b1/">LinkedIn</a>
+                </div>
+            </footer>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script>
+            const data = {
+                labels: ["Prototipado", "Adobe Suite", "Modelado 3D", "Formulación de proyectos", "Ayudantías"],
+                datasets: [
+                    {
+                        label: "2022",
+                        data: [3, 1, 0, 1, 1],
+                        backgroundColor: "rgba(255, 99, 132, 0.2)",
+                        borderColor: "rgba(255, 99, 132, 1)",
+                        borderWidth: 2,
+                    },
+                    {
+                        label: "2023",
+                        data: [3, 3, 0.5, 2, 0.5],
+                        backgroundColor: "rgba(54, 162, 235, 0.2)",
+                        borderColor: "rgba(54, 162, 235, 1)",
+                        borderWidth: 2,
+                    },
+                    {
+                        label: "2024",
+                        data: [3, 2, 3, 2, 3],
+                        backgroundColor: "rgba(255, 206, 86, 0.2)",
+                        borderColor: "rgba(255, 206, 86, 1)",
+                        borderWidth: 2,
+                    },
+                    {
+                        label: "2025",
+                        data: [4, 4, 4, 3, 4],
+                        backgroundColor: "rgba(75, 192, 192, 0.2)",
+                        borderColor: "rgba(75, 192, 192, 1)",
+                        borderWidth: 2,
+                    },
+                ],
+            };
+
+            const config = {
+                type: "radar",
+                data: data,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: "bottom",
+                        },
+                    },
+                    scales: {
+                        r: {
+                            suggestedMin: 0,
+                            suggestedMax: 5,
+                            ticks: { stepSize: 1 },
+                        },
+                    },
+                    elements: {
+                        line: {
+                            borderWidth: 2,
+                        },
+                    },
+                },
+            };
+
+            window.addEventListener("DOMContentLoaded", () => {
+                const ctx = document.getElementById("myRadar");
+                new Chart(ctx, config);
+            });
+        </script>
+
+        <script src="portafolio.js"></script>
+    </body>
+</html>
